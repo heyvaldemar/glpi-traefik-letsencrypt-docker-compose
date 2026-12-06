@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_(no unreleased changes yet)_
+### Security
+
+- **`glpi/glpi:11.0.14` was rebuilt upstream**; the pin moved from `sha256:013ef7bef646…` to `sha256:0a9ed79170c5…`. Same version, same tag, a rebuilt base image — the usual shape of a security fix in a base layer.
 
 ## [2.0.27] - 2026-12-03
 
