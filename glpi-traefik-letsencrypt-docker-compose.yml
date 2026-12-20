@@ -8,7 +8,7 @@
 x-images:
   traefik: &traefik-image ${TRAEFIK_IMAGE_TAG:-traefik:${TRAEFIK_IMAGE_VERSION:-3.8@sha256:1701c98c915dcfb1e7b38d2aac9b0ac9e0383c7f6fbc5a41bea5a8b5bef183ec}}
   mariadb: &mariadb-image ${GLPI_MARIADB_IMAGE_TAG:-mariadb:${GLPI_MARIADB_IMAGE_VERSION:-11.4@sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0}}
-  glpi: &glpi-image ${GLPI_IMAGE_TAG:-glpi/glpi:${GLPI_IMAGE_VERSION:-11.0.14@sha256:667b24b1a6a3bd32d3d2d64332ec0cf05090b39971119634a6b386534924a91c}}
+  glpi: &glpi-image ${GLPI_IMAGE_TAG:-glpi/glpi:${GLPI_IMAGE_VERSION:-11.0.14@sha256:3fbcedb93b635e1ea4fa0e23db86ff41c4c9f64cfc084ac042a44c260ed892c1}}
 
 networks:
   glpi-network:
