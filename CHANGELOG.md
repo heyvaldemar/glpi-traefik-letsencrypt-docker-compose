@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+_(no unreleased changes yet)_
+
+## [2.0.35] - 2026-12-27
+
 ### Security
 
 - **`glpi/glpi:11.0.14` was rebuilt upstream**; the pin moved from `sha256:3fbcedb93b63…` to `sha256:69dbbebb482f…`. Same version, same tag, a rebuilt base image — the usual shape of a security fix in a base layer.
@@ -540,7 +544,8 @@ v1.2.0.
 
 - Shellcheck findings in both restore scripts.
 
-[Unreleased]: https://github.com/heyvaldemar/glpi-traefik-letsencrypt-docker-compose/compare/v2.0.34...HEAD
+[Unreleased]: https://github.com/heyvaldemar/glpi-traefik-letsencrypt-docker-compose/compare/v2.0.35...HEAD
+[2.0.35]: https://github.com/heyvaldemar/glpi-traefik-letsencrypt-docker-compose/compare/v2.0.34...v2.0.35
 [2.0.34]: https://github.com/heyvaldemar/glpi-traefik-letsencrypt-docker-compose/compare/v2.0.33...v2.0.34
 [2.0.33]: https://github.com/heyvaldemar/glpi-traefik-letsencrypt-docker-compose/compare/v2.0.32...v2.0.33
 [2.0.32]: https://github.com/heyvaldemar/glpi-traefik-letsencrypt-docker-compose/compare/v2.0.31...v2.0.32
