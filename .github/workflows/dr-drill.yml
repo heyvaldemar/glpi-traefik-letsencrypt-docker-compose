@@ -86,9 +86,13 @@ jobs:
           echo "the backup is taken on $from"
 
       - name: Create necessary Docker networks
+        # The published ports of this network bind to 127.0.0.1 only. The
+        # tests reach the stack there, and a runner process holding another
+        # loopback address on port 443 no longer blocks the start. CI only:
+        # the compose file users run is unchanged.
         run: |
           docker network create "$NETWORK_ONE" || true
-          docker network create "$NETWORK_TWO" || true
+          docker network create -o com.docker.network.bridge.host_binding_ipv4=127.0.0.1 "$NETWORK_TWO" || true
 
       - name: Generate test .env with ephemeral credentials
         # The real .env is gitignored. CI generates throwaway credentials so
@@ -123,6 +127,10 @@ jobs:
           retention-days: 1
           include-hidden-files: true
           if-no-files-found: error
+
+      - name: Show who holds ports 80 and 443 on failure
+        if: failure()
+        run: sudo ss -ltnp '( sport = :80 or sport = :443 )'
 
       - name: Show container logs on failure
         if: failure()
@@ -173,9 +181,13 @@ jobs:
           fetch-depth: 0
 
       - name: Create necessary Docker networks
+        # The published ports of this network bind to 127.0.0.1 only. The
+        # tests reach the stack there, and a runner process holding another
+        # loopback address on port 443 no longer blocks the start. CI only:
+        # the compose file users run is unchanged.
         run: |
           docker network create "$NETWORK_ONE" || true
-          docker network create "$NETWORK_TWO" || true
+          docker network create -o com.docker.network.bridge.host_binding_ipv4=127.0.0.1 "$NETWORK_TWO" || true
 
       - name: Generate test .env with ephemeral credentials
         # The real .env is gitignored. CI generates throwaway credentials so
@@ -216,6 +228,10 @@ jobs:
           path: dr-result.json
           retention-days: 90
           if-no-files-found: ignore
+
+      - name: Show who holds ports 80 and 443 on failure
+        if: failure()
+        run: sudo ss -ltnp '( sport = :80 or sport = :443 )'
 
       - name: Show container logs on failure
         if: failure()
